@@ -41,6 +41,19 @@ void max_of_two() {
     (void)m;
 }
 
+void leading_zeros() {
+    unsigned int n = 0b000101u;
+    int zeros = 0;
+    while ((n & 1u) == 0u) { zeros += 1; n >>= 1; }
+    (void)zeros;
+}
+
+void product_range() {
+    int acc = 1;
+    for (int i = 1; i <= 5; ++i) acc *= i;
+    (void)acc;
+}
+
 extern "C" int calm_crescent();
 extern "C" void lucid_grove();
 extern "C" void ivory_spruce();
@@ -52,8 +65,11 @@ int main() {
     double_value();
     binomial_small();
     max_of_two();
+    leading_zeros();
+    product_range();
     lucid_grove();
     ivory_spruce();
+    return calm_crescent();
     return calm_crescent();
     return calm_crescent();
 }
