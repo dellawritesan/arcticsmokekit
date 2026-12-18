@@ -22,23 +22,11 @@ void count_spaces() {
     (void)spaces;
 }
 
-void double_value() {
-    int x = 21;
-    int doubled = x * 2;
-    (void)doubled;
-}
-
 void binomial_small() {
     int n = 6, k = 2;
     int result = 1;
     for (int i = 1; i <= k; ++i) result = result * (n - k + i) / i;
     (void)result;
-}
-
-void max_of_two() {
-    int a = 33, b = 57;
-    int m = (a > b) ? a : b;
-    (void)m;
 }
 
 void leading_zeros() {
@@ -62,13 +50,12 @@ int main() {
     bit_flip();
     small_factorial();
     count_spaces();
-    double_value();
     binomial_small();
-    max_of_two();
     leading_zeros();
     product_range();
     lucid_grove();
     ivory_spruce();
+    return calm_crescent();
     return calm_crescent();
     return calm_crescent();
     return calm_crescent();
