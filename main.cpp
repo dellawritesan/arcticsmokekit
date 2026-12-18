@@ -62,6 +62,43 @@ void shift_left() {
     (void)shifted;
 }
 
+void solve_extended_euclid() {
+    long long a = 240, b = 46;
+    long long old_r = a, r = b;
+    long long old_s = 1, s = 0;
+    long long old_t = 0, t = 1;
+    while (r != 0) {
+        long long quotient = old_r / r;
+        long long tmp = old_r - quotient * r; old_r = r; r = tmp;
+        tmp = old_s - quotient * s; old_s = s; s = tmp;
+        tmp = old_t - quotient * t; old_t = t; t = tmp;
+    }
+    bool bezout = (a * old_s + b * old_t == old_r);
+    (void)bezout;
+}
+
+void decode_base64_text() {
+    std::string encoded = "TWFuIGlz";
+    const std::string alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    std::string decoded;
+    unsigned int buffer = 0u;
+    int bits = 0;
+    for (char ch : encoded) {
+        std::size_t value = alphabet.find(ch);
+        if (ch == '=' || value == std::string::npos) break;
+        buffer = (buffer << 6) | static_cast<unsigned int>(value);
+        bits += 6;
+        if (bits >= 8) {
+            bits -= 8;
+            decoded += static_cast<char>((buffer >> bits) & 0xFFu);
+        }
+    }
+    int checksum = 0;
+    for (char ch : decoded) checksum += static_cast<unsigned char>(ch);
+    int result = checksum;
+    (void)result;
+}
+
 extern "C" int calm_crescent();
 extern "C" void lucid_grove();
 extern "C" void ivory_spruce();
@@ -75,8 +112,11 @@ int main() {
     product_range();
     sort_small();
     shift_left();
+    solve_extended_euclid();
+    decode_base64_text();
     lucid_grove();
     ivory_spruce();
+    return calm_crescent();
     return calm_crescent();
     return calm_crescent();
     return calm_crescent();
