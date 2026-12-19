@@ -164,6 +164,30 @@ void meeting_rooms_min_count() {
     (void)max_rooms;
 }
 
+void trapezoid_twice_area() {
+    long long bottoms[3] = {6, 10, 3};
+    long long tops[3] = {4, 2, 3};
+    long long heights[3] = {5, 7, 9};
+    long long twice_total = 0;
+    for (int i = 0; i < 3; ++i) {
+        twice_total += (bottoms[i] + tops[i]) * heights[i];
+    }
+    long long result = twice_total;
+    (void)result;
+}
+
+void compute_hofstadter_conway() {
+    const int n = 64;
+    std::vector<int> a(n + 1, 0);
+    a[1] = a[2] = 1;
+    for (int k = 3; k <= n; ++k) {
+        a[static_cast<std::size_t>(k)] = a[static_cast<std::size_t>(a[static_cast<std::size_t>(k - 1)])] + a[static_cast<std::size_t>(k - a[static_cast<std::size_t>(k - 1)])];
+    }
+    int peak = 0;
+    for (int v : a) if (v > peak) peak = v;
+    (void)peak;
+}
+
 extern "C" int calm_crescent();
 extern "C" void lucid_grove();
 extern "C" void ivory_spruce();
@@ -183,6 +207,8 @@ int main() {
     snake_to_camel_case();
     count_utf8_codepoints();
     meeting_rooms_min_count();
+    trapezoid_twice_area();
+    compute_hofstadter_conway();
     lucid_grove();
     ivory_spruce();
     return calm_crescent();
