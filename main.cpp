@@ -130,6 +130,40 @@ void snake_to_camel_case() {
     (void)camel;
 }
 
+void count_utf8_codepoints() {
+    std::string text;
+    text += 'a';
+    text += static_cast<char>(0xC3);
+    text += static_cast<char>(0xA9);
+    text += static_cast<char>(0xE2);
+    text += static_cast<char>(0x82);
+    text += static_cast<char>(0xAC);
+    int codepoints = 0;
+    for (char ch : text) {
+        if ((static_cast<unsigned char>(ch) & 0xC0u) != 0x80u) {
+            ++codepoints;
+        }
+    }
+    int result = codepoints;
+    (void)result;
+}
+
+void meeting_rooms_min_count() {
+    std::vector<int> starts = {0, 5, 15, 6, 9, 20};
+    std::vector<int> ends = {30, 10, 20, 8, 12, 25};
+    for (std::size_t i = 1; i < starts.size(); ++i)
+        for (std::size_t j = i; j > 0 && starts[j] < starts[j - 1]; --j) std::swap(starts[j], starts[j - 1]);
+    for (std::size_t i = 1; i < ends.size(); ++i)
+        for (std::size_t j = i; j > 0 && ends[j] < ends[j - 1]; --j) std::swap(ends[j], ends[j - 1]);
+    int rooms = 0, max_rooms = 0;
+    std::size_t s = 0, e = 0;
+    while (s < starts.size()) {
+        if (starts[s] < ends[e]) { ++rooms; ++s; if (rooms > max_rooms) max_rooms = rooms; }
+        else { --rooms; ++e; }
+    }
+    (void)max_rooms;
+}
+
 extern "C" int calm_crescent();
 extern "C" void lucid_grove();
 extern "C" void ivory_spruce();
@@ -147,6 +181,8 @@ int main() {
     decode_base64_text();
     find_shortest_word();
     snake_to_camel_case();
+    count_utf8_codepoints();
+    meeting_rooms_min_count();
     lucid_grove();
     ivory_spruce();
     return calm_crescent();
